@@ -15,8 +15,8 @@ public class SearchService {
 
     public List<SearchResult> search(String searchRequest) {
         return storageService.getAllSearchables().stream()
-        .filter(e -> e.getSearchTerm().contains(searchRequest))
-        .map(SearchResult::fromSearchable)
-        .toList();
+                .filter(e -> e.getSearchTerm().contains(searchRequest))
+                .map(SearchResult::fromSearchable)
+                .toList();
     }
 }

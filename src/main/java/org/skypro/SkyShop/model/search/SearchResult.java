@@ -8,13 +8,13 @@ public class SearchResult {
     private final String title;
     private final String contentType;
 
-    public SearchResult (String title, UUID id, String contentType) {
+    public SearchResult(String title, UUID id, String contentType) {
         this.title = title;
         this.id = id;
         this.contentType = contentType;
     }
 
-    public static SearchResult fromSearchable (Searchable searchable) {
+    public static SearchResult fromSearchable(Searchable searchable) {
         return new SearchResult(
                 searchable.getSearchTerm(),
                 searchable.getId(),

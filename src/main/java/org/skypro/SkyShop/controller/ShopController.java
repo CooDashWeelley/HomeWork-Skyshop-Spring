@@ -17,14 +17,13 @@ public class ShopController {
     public final StorageService storageService;
     public SearchService searchService;
 
-    public ShopController (
+    public ShopController(
             StorageService storageService,
             SearchService searchService
     ) {
         this.storageService = storageService;
         this.searchService = searchService;
     }
-
 
     @GetMapping
     public String hello() {
