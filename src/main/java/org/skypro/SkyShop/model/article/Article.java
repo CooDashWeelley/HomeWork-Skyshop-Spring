@@ -20,6 +20,7 @@ public class Article implements Searchable, Comparable<Searchable> {
         return title;
     }
 
+    @JsonIgnore
     public String getContentType() {
         return contentType;
     }
