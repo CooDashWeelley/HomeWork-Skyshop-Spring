@@ -1,5 +1,6 @@
 package org.skypro.SkyShop.model.basket;
 
+import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
 
 import java.util.Collections;
@@ -8,6 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @SessionScope
+@Component
 public class ProductBasket {
     private final Map<UUID, Integer> basket;
 
@@ -15,11 +17,15 @@ public class ProductBasket {
         this.basket = new HashMap<>();
     }
 
-    public Map<UUID, Integer> getBasket() {
-        return Collections.unmodifiableMap(basket);
+    public void addToBasket(UUID id) {
+        if (basket.containsKey(id)) {
+            basket.put(id, (basket.get(id) + 1));
+        } else {
+            basket.put(id, 1);
+        }
     }
 
-    public void addToBasket(UUID id, Integer value) {
-        basket.put(id, value);
+    public Map<UUID, Integer> getBasket() {
+        return Collections.unmodifiableMap(basket);
     }
 }
