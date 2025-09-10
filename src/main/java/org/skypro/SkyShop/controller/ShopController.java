@@ -1,5 +1,6 @@
 package org.skypro.SkyShop.controller;
 
+import org.skypro.SkyShop.exception.NoSuchProductException;
 import org.skypro.SkyShop.model.article.Article;
 import org.skypro.SkyShop.model.basket.UserBasket;
 import org.skypro.SkyShop.model.product.Product;
