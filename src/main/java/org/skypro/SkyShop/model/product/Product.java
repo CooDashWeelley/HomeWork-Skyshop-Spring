@@ -65,7 +65,7 @@ public abstract class Product implements Searchable, Comparable<Searchable> {
     }
 
     @Override
-    @JsonIgnore
+//    @JsonIgnore
     public UUID getId() {
         return this.id;
     }

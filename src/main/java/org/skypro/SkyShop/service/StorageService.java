@@ -39,6 +39,10 @@ public class StorageService {
                 .collect(Collectors.toList());
     }
 
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productStorage.get(id));
+    }
+
     public void fillStorage() {
         Article article1 = new Article("article one", UUID.randomUUID());
         Article article2 = new Article("article 2", UUID.randomUUID());
