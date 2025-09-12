@@ -48,7 +48,7 @@ public class ShopController {
     }
 
     @GetMapping("/search")
-    public Collection<SearchResult> getAllSearchables(@RequestParam(name = "pattern", required = true) String pattern) {
+    public Collection<SearchResult> search(@RequestParam(name = "pattern", required = false) String pattern) {
         return searchService.search(pattern);
     }
 
