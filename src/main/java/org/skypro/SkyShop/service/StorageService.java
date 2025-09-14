@@ -23,6 +23,11 @@ public class StorageService {
         fillStorage();
     }
 
+    public StorageService(Map<UUID, Product> productStorage, Map<UUID, Article> articleStorage) {
+        this.productStorage = productStorage;
+        this.articleStorage = articleStorage;
+    }
+
     public List<Product> getProductStorage() {
         return productStorage.values().stream()
                 .toList();
@@ -41,6 +46,18 @@ public class StorageService {
 
     public Optional<Product> getProductById(UUID id) {
         return Optional.ofNullable(productStorage.get(id));
+    }
+
+    public void addItem(Product product) {
+        if (product != null) {
+            productStorage.put(product.getId(), product);
+        }
+    }
+
+    public void addItem(Article article) {
+        if (article != null) {
+            articleStorage.put(article.getId(), article);
+        }
     }
 
     public void fillStorage() {
